@@ -29,6 +29,8 @@ from cli.models import AnalystType
 from cli.utils import *
 from cli.announcements import fetch_announcements, display_announcements
 from cli.stats_handler import StatsCallbackHandler
+from cli.chart_generation import generate_task_charts
+from cli.narration_generation import generate_narration_reports
 
 console = Console()
 
@@ -1172,6 +1174,42 @@ def run_analysis():
                 message_buffer.update_report_section(section, final_state[section])
 
         update_display(layout, stats_handler=stats_handler, start_time=start_time)
+
+    charts_manifest_path = None
+    try:
+        manifest_path = generate_task_charts(
+            ticker=selections["ticker"],
+            analysis_date=selections["analysis_date"],
+            final_state=final_state,
+            decision=str(decision),
+            output_dir=results_dir / "charts",
+            stats=stats_handler.get_stats(),
+        )
+        charts_manifest_path = manifest_path
+        console.print(
+            f"[dim]Charts saved under[/dim] {results_dir / 'charts'} "
+            f"([dim]manifest:[/dim] {manifest_path.name})"
+        )
+    except Exception as e:
+        console.print(f"[yellow]Chart generation failed (non-fatal): {e}[/yellow]")
+
+    try:
+        narration_outputs = generate_narration_reports(
+            ticker=selections["ticker"],
+            analysis_date=selections["analysis_date"],
+            final_state=final_state,
+            decision=str(decision),
+            report_dir=report_dir,
+            stats=stats_handler.get_stats(),
+            chart_manifest_path=charts_manifest_path,
+        )
+        console.print(
+            f"[dim]Narration reports saved under[/dim] {report_dir} "
+            f"([dim]executive:[/dim] {narration_outputs['executive_summary'].name}, "
+            f"[dim]full:[/dim] {narration_outputs['full_report'].name})"
+        )
+    except Exception as e:
+        console.print(f"[yellow]Narration/report generation failed (non-fatal): {e}[/yellow]")
 
     # Post-analysis prompts (outside Live context for clean interaction)
     console.print("\n[bold cyan]Analysis Complete![/bold cyan]\n")

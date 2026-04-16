@@ -1,0 +1,42 @@
+{
+  "generated_at_utc": "2026-04-09T09:36:41.766342+00:00",
+  "ticker": "NVDA",
+  "analysis_date": "2026-04-09",
+  "decision": "SELL",
+  "output_files": {
+    "executive_summary": "/Users/zy_w/Desktop/TradingAgents/results/NVDA/2026-04-09/reports/narration_executive_summary.md",
+    "full_report": "/Users/zy_w/Desktop/TradingAgents/results/NVDA/2026-04-09/reports/narration_full_report.md"
+  },
+  "inputs": {
+    "chart_manifest_path": "results/NVDA/2026-04-09/charts/charts_manifest.json",
+    "chart_manifest_loaded": true
+  },
+  "visual_evidence": {
+    "figures": [
+      {
+        "key": "price_trend",
+        "title": "Figure 1. Price Trend",
+        "inserted": true,
+        "path": "../charts/price_trend.png"
+      },
+      {
+        "key": "portfolio_performance",
+        "title": "Figure 2. Illustrative Portfolio Performance",
+        "inserted": true,
+        "path": "../charts/portfolio_performance.png"
+      },
+      {
+        "key": "agent_consensus",
+        "title": "Figure 3. Agent Consensus",
+        "inserted": true,
+        "path": "../charts/agent_consensus.png"
+      }
+    ]
+  },
+  "stats": {
+    "llm_calls": 18,
+    "tool_calls": 16,
+    "tokens_in": 117581,
+    "tokens_out": 19671
+  }
+}

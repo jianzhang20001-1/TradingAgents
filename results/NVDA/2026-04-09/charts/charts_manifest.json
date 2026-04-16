@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-04-09T09:36:41.324855+00:00",
+  "ticker": "NVDA",
+  "analysis_date": "2026-04-09",
+  "decision_raw": "SELL",
+  "decision_normalized": "SELL",
+  "consensus_note": "Direction scores use English keyword heuristics on agent texts; not model-native confidence.",
+  "charts": {
+    "price_trend": "/Users/zy_w/Desktop/TradingAgents/results/NVDA/2026-04-09/charts/price_trend.png",
+    "portfolio_performance": "/Users/zy_w/Desktop/TradingAgents/results/NVDA/2026-04-09/charts/portfolio_performance.png",
+    "agent_consensus": "/Users/zy_w/Desktop/TradingAgents/results/NVDA/2026-04-09/charts/agent_consensus.png"
+  },
+  "errors": {},
+  "stats": {
+    "llm_calls": 18,
+    "tool_calls": 16,
+    "tokens_in": 117581,
+    "tokens_out": 19671
+  },
+  "portfolio_proxy": {
+    "forward_trading_days_cap": 60,
+    "fallback_mode": "backward",
+    "assumption": "Illustrative proxy: benchmark = full equity from T+1; strategy scales daily returns by weight from rating (BUY/OVERWEIGHT=100%, HOLD=50%, UNDERWEIGHT/SELL=cash). Not a real portfolio or transaction-cost model.",
+    "strategy_weight": 0.0,
+    "actual_forward_rows": 61,
+    "first_forward_date": "2026-01-08",
+    "last_forward_date": "2026-04-07",
+    "note": "Forward data unavailable (e.g., analysis_date near today). Used trailing historical window ending at analysis_date."
+  }
+}
